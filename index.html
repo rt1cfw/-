@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Respect Store | متجر ريسبكت للخوادم</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #151c2c;
+            --accent-color: #3b82f6;
+            --accent-hover: #2563eb;
+            --text-color: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: #1e293b;
+            --success-color: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* الهيدر - أزرار على الأطراف */
+        header {
+            background-color: rgba(21, 28, 44, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between; /* دفع العناصر للأطراف */
+            align-items: center;
+            padding: 15px 30px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--accent-color);
+        }
+
+        /* قسم البانر الترحيبي (Hero Section) */
+        .hero {
+            padding: 180px 20px 100px;
+            text-align: center;
+            background: radial-gradient(circle at center, #1e293b 0%, var(--bg-color) 70%);
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--accent-color);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        /* العناوين الرئيسية */
+        .section-title {
+            text-align: center;
+            margin: 60px 0 40px;
+            font-size: 32px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* نظام التبويبات للخوادم (Tabs) */
+        .tabs-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .tabs-headers {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .tab-btn {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* كروت المنتجات والأسعار */
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px 25px;
+            text-align: center;
+            transition: transform 0.3s, border-color 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+        }
+
+        .card.featured {
+            border-color: var(--success-color);
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            left: -30px;
+            background-color: var(--success-color);
+            color: #fff;
+            padding: 4px 30px;
+            font-size: 12px;
+            transform: rotate(-45deg);
+            font-weight: bold;
+        }
+
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 25px;
+        }
+
+        .price span {
+            font-size: 16px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .features-list {
+            list-style: none;
+            text-align: right;
+            margin-bottom: 30px;
+        }
+
+        .features-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+        }
+
+        .features-list li i {
+            color: var(--accent-color);
+            width: 20px;
+        }
+
+        .btn-buy {
+            display: block;
+            background-color: var(--accent-color);
+            color: #fff;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn-buy:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* قسم ملفات ريسبكت والـ OneSync */
+        .grid-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        /* طرق الدفع */
+        .payments {
+            background-color: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            padding: 4px 0;
+            text-align: center;
+            margin-top: 80px;
+        }
+        
+        .payment-icons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .payment-icons i {
+            font-size: 24px;
+            color: #003087; /* لون بايبال الرسمي */
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-muted);
+            font-size: 14px;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo"><i class="fa-solid degrad fa-server"></i> RESPECT<span>STORE</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#servers" class="active">الخوادم</a></li>
+                    <li><a href="#onesync">ون سينك</a></li>
+                    <li><a href="#files">ملفات ريسبكت</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- البانر الرئيسي -->
+    <section class="hero">
+        <h1>استضف سيرفرك بأعلى كفاءة مع <span>RESPECT</span></h1>
+        <p>نوفر لك خوادم مجهزة ومحمية، اشتراكات ون سينك، وملفات ريسبكت المتكاملة لتبدأ مشروعك بدون تعقيد.</p>
+    </section>
+
+    <!-- قسم الخوادم -->
+    <section id="servers" class="tabs-container">
+        <h2 class="section-title">قائمة الخوادم الاستضافية</h2>
+        
+        <!-- أزرار الاختيار بين الـ 3 قوائم -->
+        <div class="tabs-headers">
+            <button class="tab-btn active" onclick="openTab(event, 'economy')">خوادم اقتصادية</button>
+            <button class="tab-btn" onclick="openTab(event, 'protected')">خوادم محمية</button>
+            <button class="tab-btn" onclick="openTab(event, 'pro')">خوادم احترافية VDS</button>
+        </div>
+
+        <!-- 1. خوادم اقتصادية -->
+        <div id="economy" class="tab-content active">
+            <!-- اقتصادي 1 -->
+            <div class="card">
+                <h3>اقتصادي 1</h3>
+                <div class="price">$10.99<span>/شهرياً</span></div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-microchip"></i> 3 vCPU</li>
+                    <li><i class="fa-solid fa-memory"></i> 4GB RAM</li>
+                    <li><i class="fa-solid fa-hard-drive"></i> 75GB SSD NvME</li>
+                    <li><i class="fa-solid fa-wifi"></i> 0.5 Gbit/s Uplink</li>
+                    <li><i class="fa-solid fa-shield-halved"></i> DDOS Protection</li>
+                    <li><i class="fa-solid fa-sliders"></i> Full Control Panel</li>
+                </ul>
+                <a href="#" class="btn-buy">شراء الآن</a>
+            </div>
+            <!-- اقتصادي 2 -->
+            <div class="card">
+                <h3>اقتصادي 2</h3>
+                <div class="price">$15.99<span>/شهرياً</span></div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-microchip"></i> 5 vCPU</li>
+                    <li><i class="fa-solid fa-memory"></i> 8GB RAM</li>
+                    <li><i class="fa-solid fa-hard-drive"></i> 95GB SSD NvME</li>
+                    <li><i class="fa-solid fa-wifi"></i> 0.5 Gbit/s Uplink</li>
+                    <li><i class="fa-solid fa-shield-halved"></i> DDOS Protection</li>
+                    <li><i class="fa-solid fa-sliders"></i> Full Control Panel</li>
+                </ul>
+                <a href="#" class="btn-buy">شراء الآن</a>
+            </div>
+            <!-- اقتصادي 3 -->
+            <div class="card">
+                <h3>اقتصادي 3</h3>
+                <div class="price">$20.99<span>/شهرياً</span></div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-microchip"></i> 6 vCPU</li>
+                    <li><i class="fa-solid fa-memory"></i> 16GB RAM</li>
+                    <li><i class="fa-solid fa-hard-drive"></i> 140GB SSD NvME</li>
+                    <li><i class="fa-solid fa-wifi"></i> 0.5 Gbit/s Uplink</li>
+                    <li><i class="fa-solid fa-shield-halved"></i> DDOS Protection</li>
+                    <li><i class="fa-solid fa-sliders"></i> Full Control Panel</li>
+                </ul>
+                <a href="#" class="btn-buy">شراء الآن</a>
+            </div>
+        </div>
+
+        <!-- 2. خوادم محمية -->
+        <div id="protected" class="tab-content">
+            <!-- برونزية -->
+            <div class="card">
+                <h3>الخطة البرونزية</h3>
+                <div class="price">$17.99<span>/شهرياً</span></div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-microchip"></i> 3 vCPU</li>
+                    <li><i class="fa-solid fa-memory"></i> 4GB RAM</li>
+                    <li><i class="fa-solid fa-hard-drive"></i> 90GB SSD NvME</li>
+                    <li><i class="fa-solid fa-wifi"></i> 1 Gbit/s Uplink</li>
+                    <li><i class="fa-solid fa-shield-halved"></i> Advanced DDOS</li>
+                    <li><i class="fa-solid fa-sliders"></i> Full Control Panel</li>
+                </ul>
+                <a href="#" class="btn-buy">شراء الآن</a>
+            </div>
+            <!-- فضية -->
+            <div class="card">
+                <h3>الخطة الفضية</h3>
+                <div class="price">$25.99<span>/شهرياً</span></div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-microchip"></i> 4 vCPU</li>
+                    <li><i class="fa-solid fa-memory"></i> 8GB RAM</li>
+                    <li><i class="fa-solid fa-hard-drive"></i> 140GB SSD NvME</li>
+                    <li><i class="fa-solid fa-wifi"></i> 1 Gbit/s Uplink</li>
+                    <li><i class="fa-solid fa-shield-halved"></i> Advanced DDOS</li>
+                    <li><i class="fa-solid fa-sliders"></i> Full Control Panel</li>
+                </ul>
+                <a href="#" class="btn-buy">شراء الآن</a>
+            </div>
+            <!-- ذهبية -->
+            <div class="card featured">
+                <div class="badge">الأكثر طلباً</div>
+                <h3>الخطة الذهبية</h3>
+                <div class="price">$34.99<span>/شهرياً</span></div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-microchip"></i> 5 vCPU</li>
+                    <li><i class="fa-solid fa-memory"></i> 16GB RAM</li>
+                    <li><i class="fa-solid fa-hard-drive"></i> 180GB SSD NvME</li>
+                    <li><i class="fa-solid fa-wifi"></i> 2 Gbit/s Uplink</li>
+                    <li><i class="fa-solid fa-shield-halved"></i> Advanced DDOS</li>
+                    <li><i class="fa-solid fa-sliders"></i> Full Control Panel</li>
+                </ul>
+                <a href="#" class="btn-buy">شراء الآن</a>
+            </div>
+            <!-- ألماسية -->
+            <div class="card">
+                <h3>الخطة الألماسية</h3>
+                <div class="price">$55.99<span>/شهرياً</span></div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-microchip"></i> 6 vCPU</li>
+                    <li><i class="fa-solid fa-memory"></i> 32GB RAM</li>
+                    <li><i class="fa-solid fa-hard-drive"></i> 250GB SSD NvME</li>
+                    <li><i class="fa-solid fa-wifi"></i> 3 Gbit/s Uplink</li>
+                    <li><i class="fa-solid fa-shield-halved"></i> Advanced DDOS</li>
+                    <li><i class="fa-solid fa-sliders"></i> Full Control Panel</li>
+                </ul>
+                <a href="#" class="btn-buy">شراء الآن</a>
+            </div>
+            <!-- زمردية -->
+            <div class="card">
+                <h3>الخطة الزمردية</h3>
+                <div class="price">$110.99<span>/شهرياً</span></div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-microchip"></i> 8 vCPU</li>
+                    <li><i class="fa-solid fa-memory"></i> 64GB RAM</li>
+                    <li><i class="fa-solid fa-hard-drive"></i> 400GB SSD NvME</li>
+                    <li><i class="fa-solid fa-wifi"></i> 5 Gbit/s Uplink</li>
+                    <li><i class="fa-solid fa-shield-halved"></i> Advanced DDOS</li>
+                    <li><i class="fa-solid fa-sliders"></i> Full Control Panel</li>
+                </ul>
+                <a href="#" class="btn-buy">شراء الآن</a>
+            </div>
+        </div>
+
+        <!-- 3. خوادم احترافية VDS -->
+        <div id="pro" class="tab-content">
+            <!-- VDS-1 -->
+            <div class="card">
+                <h3>VDS-1</h3>
+                <div class="price">$35.99<span>/شهرياً</span></div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-microchip"></i> 4 vCPU</li>
+                    <li><i class="fa-solid fa-memory"></i> 8GB RAM</li>
+                    <li><i class="fa-solid fa-hard-drive"></i> 120GB SSD NvME</li>
+                    <li><i class="fa-solid fa-wifi"></i> 10 Gbit/s Uplink</li>
+                    <li><i class="fa-solid fa-shield-halved"></i> Enterprise DDOS</li>
+                    <li><i class="fa-solid fa-sliders"></i> Full Control Panel</li>
+                </ul>
+                <a href="#" class="btn-buy">الإشتراك</a>
+            </div>
+            <!-- VDS-2 -->
+            <div class="card">
+                <h3>VDS-2</h3>
+                <div class="price">$65.99<span>/شهرياً</span></div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-microchip"></i> 6 vCPU</li>
+                    <li><i class="fa-solid fa-memory"></i> 16GB RAM</li>
+                    <li><i class="fa-solid fa-hard-drive"></i> 220GB SSD NvME</li>
+                    <li><i class="fa-solid fa-wifi"></i> 10 Gbit/s Uplink</li>
+                    <li><i class="fa-solid fa-shield-halved"></i> Enterprise DDOS</li>
+                    <li><i class="fa-solid fa-sliders"></i> Full Control Panel</li>
+                </ul>
+                <a href="#" class="btn-buy">الإشتراك</a>
+            </div>
+            <!-- VDS-3 -->
+            <div class="card">
+                <h3>VDS-3</h3>
+                <div class="price">$110.99<span>/شهرياً</span></div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-microchip"></i> 8 vCPU</li>
+                    <li><i class="fa-solid fa-memory"></i> 32GB RAM</li>
+                    <li><i class="fa-solid fa-hard-drive"></i> 450GB SSD NvME</li>
+                    <li><i class="fa-solid fa-wifi"></i> 10 Gbit/s Uplink</li>
+                    <li><i class="fa-solid fa-shield-halved"></i> Enterprise DDOS</li>
+                    <li><i class="fa-solid fa-sliders"></i> Full Control Panel</li>
+                </ul>
+                <a href="#" class="btn-buy">الإشتراك</a>
+            </div>
+            <!-- VDS-4 -->
+            <div class="card">
+                <h3>VDS-4</h3>
+                <div class="price">$160.99<span>/شهرياً</span></div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-microchip"></i> 10 vCPU</li>
+                    <li><i class="fa-solid fa-memory"></i> 48GB RAM</li>
+                    <li><i class="fa-solid fa-hard-drive"></i> 600GB SSD NvME</li>
+                    <li><i class="fa-solid fa-wifi"></i> 10 Gbit/s Uplink</li>
+                    <li><i class="fa-solid fa-shield-halved"></i> Enterprise DDOS</li>
+                    <li><i class="fa-solid fa-sliders"></i> Full Control Panel</li>
+                </ul>
+                <a href="#" class="btn-buy">الإشتراك</a>
+            </div>
+            <!-- VDS-5 -->
+            <div class="card">
+                <h3>VDS-5</h3>
+                <div class="price">$175.99<span>/شهرياً</span></div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-microchip"></i> 12 vCPU</li>
+                    <li><i class="fa-solid fa-memory"></i> 64GB RAM</li>
+                    <li><i class="fa-solid fa-hard-drive"></i> 1000GB SSD NvME</li>
+                    <li><i class="fa-solid fa-wifi"></i> 10 Gbit/s Uplink</li>
+                    <li><i class="fa-solid fa-shield-halved"></i> Enterprise DDOS</li>
+                    <li><i class="fa-solid fa-sliders"></i> Full Control Panel</li>
+                </ul>
+                <a href="#" class="btn-buy">الإشتراك</a>
+            </div>
+            <!-- VDS-6 -->
+            <div class="card">
+                <h3>VDS-6</h3>
+                <div class="price">$260.99<span>/شهرياً</span></div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-microchip"></i> 16 vCPU</li>
+                    <li><i class="fa-solid fa-memory"></i> 128GB RAM</li>
+                    <li><i class="fa-solid fa-hard-drive"></i> 2000GB SSD NvME</li>
+                    <li><i class="fa-solid fa-wifi"></i> 10 Gbit/s Uplink</li>
+                    <li><i class="fa-solid fa-shield-halved"></i> Enterprise DDOS</li>
+                    <li><i class="fa-solid fa-sliders"></i> Full Control Panel</li>
+                </ul>
+                <a href="#" class="btn-buy">الإشتراك</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الـ OneSync -->
+    <h2 id="onesync" class="section-title">اشتراكات ون سينك (OneSync)</h2>
+    <section class="grid-section">
+        <!-- 128 لاعب -->
+        <div class="card">
+            <h3>ون سينك - 128 لاعب</h3>
+            <div class="price">$27.99<span>/شهرياً</span></div>
+            <ul class="features-list">
+                <li><i class="fa-solid fa-user-tie"></i> عدد اللاعبين حتى 128 لاعب</li>
+                <li><i class="fa-solid fa-shirt"></i> دعم كامل للملابس والاكسسوارات</li>
+                <li><i class="fa-solid fa-palette"></i> تغيير ألوان السيرفر من الخارج</li>
+                <li><i class="fa-solid fa-image"></i> تغيير صورة السيرفر (ثابتة فقط)</li>
+            </ul>
+            <a href="#" class="btn-buy">الإشتراك</a>
+        </div>
+        <!-- 2048 لاعب -->
+        <div class="card featured">
+            <div class="badge">احترافي</div>
+            <h3>ون سينك - 2048 لاعب</h3>
+            <div class="price">$37.99<span>/شهرياً</span></div>
+            <ul class="features-list">
+                <li><i class="fa-solid fa-user-tie"></i> عدد اللاعبين حتى 2048 لاعب</li>
+                <li><i class="fa-solid fa-shirt"></i> دعم كامل للملابس والاكسسوارات</li>
+                <li><i class="fa-solid fa-palette"></i> تغيير ألوان السيرفر من الخارج</li>
+                <li><i class="fa-solid fa-images"></i> تغيير صورة السيرفر (ثابتة/متحركة)</li>
+                <li><i class="fa-solid fa-star"></i> أيقونة مميزة في القائمة (النجمة)</li>
+                <li><i class="fa-solid fa-mountain-sun"></i> خلفية مميزة في قائمة البحث</li>
+            </ul>
+            <a href="#" class="btn-buy">الإشتراك</a>
+        </div>
+    </section>
+
+    <!-- قسم ملفات ريسبكت -->
+    <h2 id="files" class="section-title">ملفات الخوادم والمابات</h2>
+    <section class="grid-section" style="max-width: 600px;">
+        <div class="card featured" style="border-color: #eab308;">
+            <h3>ملفات ريسبكت المتكاملة QBCore</h3>
+            <div class="price">$20.00<span>/يدفع مرة واحدة</span></div>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">ملفات جاهزة ونظيفة بالكامل بدون أي مشاكل أو ثغرات، شاملة التركيب البرمجي على خادمك الخاص مع مابات مخصصة لتجهيز بيئة الـ Roleplay بشكل مثالي.</p>
+            <ul class="features-list">
+                <li><i class="fa-solid fa-check-double" style="color: #eab308;"></i> ملفات كاملة خالية من الأخطاء</li>
+                <li><i class="fa-solid fa-screwdriver-wrench" style="color: #eab308;"></i> شاملة التركيب والربط بالقاعدة مجاناً</li>
+                <li><i class="fa-solid fa-map-location-dot" style="color: #eab308;"></i> متوافقة مع جميع المابات الحصرية</li>
+            </ul>
+            <a href="#" class="btn-buy" style="background-color: #eab308; color: #000;">اطلب الملفات الآن</a>
+        </div>
+    </section>
+
+    <!-- شريط طرق الدفع المدعومة -->
+    <div class="payments">
+        <div class="payment-icons">
+            <span>طرق الدفع الآمنة والمدعومة:</span>
+            <i class="fa-brands fa-cc-paypal"></i>
+            <span>PayPal والبطاقات البنكية</span>
+        </div>
+    </div>
+
+    <!-- الفوتر -->
+    <footer>
+        <p>&copy; 2026 Respect Store. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <!-- سكربت التحكم في التبويبات (Tabs) -->
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            
+            // إخفاء كل محتويات التبويبات
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+                tabcontent[i].classList.remove("active");
+            }
+            
+            // إلغاء تفعيل الأزرار
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            
+            // إظهار التبويب الحالي وتفعيل الزر المضغوط
+            document.getElementById(tabName).style.display = "grid";
+            setTimeout(() => {
+                document.getElementById(tabName).classList.add("active");
+            }, 10);
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>
